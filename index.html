@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Internet</title>
+<meta name="claude:search" content="A personal creative lab website styled as an experimental desktop: a cobalt-blue workspace with file icons, a sticky note and a browser window crammed with tabs, one per project. Each project is tagged with a digital-garden growth stage, from seed to blooming, and graduates to its own site when finished. Like a digital garden, a net-art playground or a too-many-tabs personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Idea: a cultural researcher's desktop. Cobalt desk, paper-white windows, chartreuse accent, garden stages as colour dots. */
+:root{color-scheme:light dark;--desk:light-dark(#2344e0,#0d1757);--desk2:light-dark(#1c37bd,#0a1246);--win:light-dark(#fbfaf7,#17171c);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#5b5b5b,#a6a5a0);--line:light-dark(#141414,#3a3a42);--acc:#d9ff3d;--tab:light-dark(#e9e7e0,#24242b);--seed:#b98a4e;--sprout:#8fd16a;--grow:#2fa86a;--bloom:#ff5fa2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:16px;padding:8px 16px;background:var(--win);border-bottom:2px solid var(--line);font-size:14px;position:sticky;top:0;z-index:50}
+.bar b{font-weight:700}
+.bar .sp{flex:1}
+.bar span{color:var(--mute)}
+</style>
+<header class="bar">
+  <b>The Unfinished Internet</b>
+  <span id="greet">Zoe's studio</span>
+  <div class="sp"></div>
+  <span id="clock"></span>
+</header>
+
+<style>
+.desk{position:relative;min-height:calc(100vh - 40px);padding:28px 16px 40px;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+.hero{grid-column:1/-1;color:#fff;max-width:900px}
+.hero h1{font-size:clamp(40px,7vw,84px);letter-spacing:-.01em}
+.hero h1 i{color:var(--acc)}
+.hero p{font-size:18px;max-width:58ch;margin:12px 0 0;opacity:.92}
+.icons{display:flex;flex-direction:column;gap:14px}
+.icon{background:none;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:13px;text-align:center;border-radius:8px;min-height:44px}
+.icon:hover,.icon.on{background:rgba(255,255,255,.14)}
+.icon svg{width:52px;height:52px}
+.icon .dot{border:1.5px solid #fff}
+.stage{position:relative;min-height:600px}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.icons{flex-direction:row;flex-wrap:wrap;gap:4px}.icon{width:calc(33.3% - 4px)}}
+</style>
+<main class="desk">
+  <div class="hero">
+    <h1>An ongoing collection of things <i>I haven't figured out yet.</i></h1>
+    <p>A digital playground for curiosity, cultural rabbit holes, creative experiments, and ideas that aren't quite finished yet. Click a file to open it. When something grows big enough, it graduates into its own project.</p>
+  </div>
+  <nav class="icons" id="icons" aria-label="Projects"></nav>
+  <div class="stage" id="stage">
+
+<style>
+.win{position:absolute;background:var(--win);border:2px solid var(--line);border-radius:10px;box-shadow:8px 8px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
+.win.hide{display:none}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2px solid var(--line);cursor:grab;user-select:none;touch-action:none;font-size:13px}
+.tb:active{cursor:grabbing}
+.tb .lights{display:flex;gap:6px}
+.tb .lights button{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);padding:0;background:var(--tab)}
+.tb .lights button:first-child{background:#ff6b57}
+.tb .t{flex:1;text-align:center;color:var(--mute)}
+#browser{left:0;top:0;width:min(860px,100%);height:600px;z-index:3}
+.tabs{display:flex;gap:2px;padding:8px 8px 0;background:var(--tab);overflow-x:auto;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tabbtn{flex:none;display:flex;align-items:center;gap:6px;max-width:220px;padding:8px 10px;border:2px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:none;font:13px "DM Mono",monospace;white-space:nowrap;margin-bottom:-2px}
+.tabbtn.on{background:var(--win);border-color:var(--line)}
+.tabbtn .x{opacity:.5;padding:0 2px;font-size:14px}
+.tabbtn .x:hover{opacity:1}
+.url{display:flex;gap:8px;align-items:center;padding:8px 12px;font:13px "DM Mono",monospace;color:var(--mute);border-bottom:1px solid var(--line)}
+.url div{flex:1;background:var(--tab);border-radius:20px;padding:4px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.page{flex:1;overflow:auto;padding:24px clamp(16px,4vw,40px) 40px}
+.page h2{font-size:clamp(32px,5vw,48px)}
+.page h3{font-size:24px;margin:28px 0 8px}
+.page p,.page li{max-width:64ch}
+.page ul{padding-left:20px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px;margin:12px 0 6px}
+.lede{font-size:19px}
+.small{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.card{border:1.5px solid var(--line);border-radius:8px;padding:14px}
+.card b{display:block;font-size:15px}
+.card span{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.dirs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dirs button{border:1.5px solid var(--line);border-radius:20px;background:none;padding:8px 16px;min-height:44px;font-size:15px}
+.dirs button.on{background:var(--acc);color:#141414}
+.orb{border:2px solid var(--line);border-radius:10px;padding:18px;margin-bottom:10px}
+.orb h4{font:400 28px/1.1 "Instrument Serif",serif;margin:0 0 4px}
+.orb>p{margin:0 0 14px}
+.act{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:12px}
+.act b{font-weight:600;font-size:15px}
+.bar2{display:flex;align-items:center;gap:8px}
+.bar2 i{height:14px;background:var(--desk);border-radius:3px}
+.bar2 span{font-size:14px;font-weight:600}
+.act small{grid-column:2;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.act{grid-template-columns:minmax(0,1fr)}.act small{grid-column:1}}
+.drawer{background:var(--tab);border:1.5px dashed var(--line);border-radius:8px;padding:14px;min-height:110px}
+.drawer b{display:block;font-family:"Instrument Serif",serif;font-size:22px;font-weight:400}
+@media(max-width:760px){.win{position:relative;left:0!important;top:0!important;width:100%!important;height:auto!important;margin-bottom:18px}.page{max-height:70vh}.tb{cursor:default}}
+</style>
+    <section class="win" id="browser" aria-label="Browser">
+      <div class="tb" data-drag>
+        <div class="lights"><button aria-label="Close tabs window" data-close="browser"></button><button aria-label="Minimise"></button><button aria-label="Expand"></button></div>
+        <div class="t">too many tabs</div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="url"><span>&#8592; &#8594;</span><div id="url">unfinished.internet/readme</div></div>
+      <article class="page" id="page"></article>
+    </section>
+
+<style>
+.sticky{left:auto;right:0;top:40px;width:260px;background:var(--acc);color:#141414;z-index:4;transform:rotate(1.5deg)}
+.sticky .tb{border-color:#141414;color:#141414}
+.sticky .tb .t{color:#141414}
+.sticky textarea{border:0;background:none;resize:none;padding:12px 14px;height:220px;font:16px/1.5 "Inter Tight",sans-serif;color:#141414;width:100%}
+.sticky textarea:focus{outline:none}
+.sticky p{margin:0;padding:0 14px 10px;font-size:12px;opacity:.7}
+@media(max-width:1100px){.sticky{right:0;top:auto;bottom:-20px}}
+@media(max-width:760px){.sticky{transform:none}}
+</style>
+    <section class="win sticky" id="note" aria-label="Sticky note">
+      <div class="tb" data-drag>
+        <div class="lights"><button aria-label="Close note" data-close="note"></button></div>
+        <div class="t">things i can't stop thinking about</div>
+      </div>
+      <textarea id="scratch" aria-label="Scratch note" placeholder="Jot the spark before it disappears…"></textarea>
+      <p>Saved in this browser only.</p>
+    </section>
+  </div>
+</main>
+
+<style>
+.garden{background:var(--win);border-top:2px solid var(--line);padding:56px 16px}
+.garden>div{max-width:1240px;margin:0 auto}
+.garden h2{font-size:clamp(34px,5vw,52px)}
+.garden>div>p{max-width:62ch;font-size:17px;color:var(--mute)}
+.rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.col{background:var(--win);padding:18px;min-height:220px}
+.col h3{font-size:28px;display:flex;align-items:center;gap:10px}
+.col h3 .dot{width:14px;height:14px}
+.col p{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.col button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:6px;background:none;padding:10px 12px;margin-bottom:8px;font-size:15px;min-height:44px}
+.col button:hover{background:var(--acc);color:#141414}
+.col em{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rows{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="garden" id="garden">
+  <div>
+    <h2>How things grow here</h2>
+    <p>Every project starts as a seed: a conversation, a film, a random question. Some grow into experiments, some bloom into standalone sites, and some stay interesting little things forever. That's allowed.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--desk2);color:#fff;padding:28px 16px;font-size:14px}
+footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--acc)}
+</style>
+<footer>
+  <div>
+    <span>The Unfinished Internet · built by Zoe, permanently in progress</span>
+    <span><a href="https://zoebaumrind.github.io/Portfolio/">Portfolio</a> · <a href="https://zoebaumrind.github.io/i-saw-the-clips/">I Saw the Clips</a> · <a href="https://github.com/zoebaumrind">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+/* ============ EDIT YOUR PROJECTS HERE ============
+   stage: seed | sprout | growing | blooming
+   Add a new object to grow the site. */
+const STAGES={
+  seed:{name:"Seeds",desc:"Ideas and questions I haven't started on.",c:"var(--seed)"},
+  sprout:{name:"Sprouts",desc:"Early research: notes, references, links.",c:"var(--sprout)"},
+  growing:{name:"Growing",desc:"Experiments, prototypes, sketches that work.",c:"var(--grow)"},
+  blooming:{name:"Blooming",desc:"Finished. Graduated to its own home.",c:"var(--bloom)"}
+};
+
+const P=[
+{id:"readme",tab:"readme.txt",title:"Start here",icon:"note",stage:null,body:`
+<h2>Hi, I'm Zoe. This is where my ideas live before they know what they are.</h2>
+<p class="lede">I go down cultural rabbit holes: how great directors built their visions around the same actors, what film movements were trying to make us feel, what the internet looked like before the algorithm. This site is where I keep those questions while I chase them.</p>
+<h3>How it works</h3>
+<div class="grid">
+<div class="card"><b>1 · The spark</b><span>Something catches my attention: a conversation with my dad, a film, an article.</span></div>
+<div class="card"><b>2 · The rabbit hole</b><span>I collect observations, research, references and new questions.</span></div>
+<div class="card"><b>3 · The experiment</b><span>A small visualization, interactive piece or prototype.</span></div>
+<div class="card"><b>4 · The finished project</b><span>Its own site, repo or Culture Lab case study, if it earns one.</span></div>
+</div>
+<p class="small" style="margin-top:20px">Every tab above is one project. Close any you like; the icons on the desk reopen them.</p>`},
+
+{id:"creative-orbits",tab:"creative_orbits",title:"Creative Orbits",icon:"orbit",stage:"sprout",body:`
+<h2>Creative Orbits</h2>
+<span class="pill"><i class="dot" style="background:var(--sprout)"></i>Sprout · early research</span>
+<p class="lede">Many of the last century's most celebrated directors didn't just cast actors. They built a company of them, returning to the same faces film after film to bring their visions to life.</p>
+<p>This project maps those creative partnerships, starting with four visionaries. Pick one:</p>
+<div class="dirs" id="dirs" role="tablist" aria-label="Directors"></div>
+<div id="orbit"></div>
+<p class="small">First-pass counts of feature films directed by each director (Kill Bill counted as two). To check against full filmographies before this graduates.</p>
+<h3>Questions to investigate</h3>
+<ul>
+<li>How did each director use a recurring cast to realize a particular vision?</li>
+<li>Why does Kubrick, a total visionary, barely repeat his leads?</li>
+<li>Who becomes a long-term collaborator early in a director's career?</li>
+<li>Which actors bridge otherwise separate filmmaking circles?</li>
+<li>Do creative networks change as directors become more commercially successful?</li>
+<li>Do cinematographers, composers and editors form similar circles?</li>
+</ul>
+<h3>Network measures I can use</h3>
+<table><thead><tr><th>Measure</th><th>What it shows here</th></tr></thead><tbody>
+<tr><td>Degree</td><td>Number of unique collaborators</td></tr>
+<tr><td>Weighted degree</td><td>Total number of collaborations</td></tr>
+<tr><td>Betweenness centrality</td><td>Actors who bridge different creative circles</td></tr>
+<tr><td>Modularity</td><td>Clusters of people who keep working together</td></tr>
+<tr><td>Density</td><td>How interconnected a filmmaker's circle is</td></tr>
+</tbody></table>
+<p class="small">Caveat to remember: credits show patterns of collaboration, not why directors make casting choices. That part needs interviews and reading.</p>`},
+
+{id:"language-of-cinema",tab:"film_movements",title:"The Language of Cinema",icon:"reel",stage:"seed",body:`
+<h2>The Language of Cinema</h2>
+<span class="pill"><i class="dot" style="background:var(--seed)"></i>Seed · research planned</span>
+<p class="lede">How do different film movements communicate emotion? Not just their history, but what they do with light, framing, cutting and sound.</p>
+<h3>Movements to explore</h3>
+<div class="grid">
+<div class="card"><b>German Expressionism</b><span>1920s · distorted sets, hard shadows</span></div>
+<div class="card"><b>Soviet Montage</b><span>1920s · meaning made in the edit</span></div>
+<div class="card"><b>French Impressionism</b><span>1920s · subjective, dreamlike images</span></div>
+<div class="card"><b>Surrealism</b><span>1920s–30s · logic of dreams</span></div>
+<div class="card"><b>Italian Neorealism</b><span>1940s–50s · real streets, non-actors</span></div>
+<div class="card"><b>French New Wave</b><span>late 1950s–60s · breaking the rules on purpose</span></div>
+<div class="card"><b>Realism</b><span>the baseline everyone reacts to</span></div>
+</div>
+<h3>The lenses I'll compare them through</h3>
+<ul class="chips"><li>Lighting</li><li>Composition</li><li>Editing</li><li>Sound</li><li>Symbolism</li></ul>
+<p>The goal is for this to be something you <i>experience</i> visually, not just read: the same scene, told five different ways.</p>`},
+
+{id:"rabbit-hole",tab:"the_rabbit_hole",title:"The Rabbit Hole",icon:"hole",stage:"sprout",body:`
+<h2>The Rabbit Hole</h2>
+<span class="pill"><i class="dot" style="background:var(--sprout)"></i>Sprout · ongoing collection</span>
+<p class="lede">Every entry starts with a question. Some of these will turn into their own projects.</p>
+<div class="grid">
+<div class="card"><b>How did great directors use the same actors to bring their visions to life?</b><span>Became → Creative Orbits</span></div>
+<div class="card"><b>Shutter Island: just watched it, brilliant. How does Scorsese build that much dread?</b><span>Open</span></div>
+<div class="card"><b>Why are certain decades endlessly romanticized?</b><span>Open</span></div>
+<div class="card"><b>Why do people become fans of shows they've never watched?</b><span>Open</span></div>
+<div class="card"><b>Why do internet trends feel embarrassing a few months later?</b><span>Open</span></div>
+</div>
+<h3>Each entry records</h3>
+<ul class="chips"><li>What sparked it</li><li>Where the research went</li><li>Surprising discoveries</li><li>New questions it raised</li></ul>`},
+
+{id:"internet-archaeology",tab:"internet_archaeology",title:"Internet Archaeology",icon:"globe",stage:"seed",body:`
+<h2>Internet Archaeology</h2>
+<span class="pill"><i class="dot" style="background:var(--seed)"></i>Seed · idea</span>
+<p class="lede">A digital museum of internet subcultures, with rotating exhibitions. Each one is designed to look like its own era of the web.</p>
+<h3>Planned exhibitions</h3>
+<div class="grid">
+<div class="card"><b>The Tumblr era</b><span>Online identity, fandom, aesthetic subcultures</span></div>
+<div class="card"><b>The rise and death of Vine</b><span>Six seconds that changed comedy</span></div>
+<div class="card"><b>The evolution of fandom</b><span>From forums to stan accounts</span></div>
+<div class="card"><b>YouTuber celebrity</b><span>A new kind of famous</span></div>
+<div class="card"><b>Before the feed</b><span>What the web looked like before algorithms</span></div>
+<div class="card"><b>Viral music discovery</b><span>How songs find us now</span></div>
+</div>
+<p style="margin-top:18px">The question for every exhibit: what does this moment reveal about the people who were there?</p>`},
+
+{id:"curiosity-cabinet",tab:"curiosity_cabinet",title:"The Curiosity Cabinet",icon:"cabinet",stage:"sprout",body:`
+<h2>The Curiosity Cabinet</h2>
+<span class="pill"><i class="dot" style="background:var(--sprout)"></i>Sprout · ongoing collection</span>
+<p class="lede">Things I've found, collected and want to remember. Less analysis, more me.</p>
+<div class="grid">
+<div class="drawer"><b>The film reel</b><span class="small">Cinematic discoveries · empty for now</span></div>
+<div class="drawer"><b>The book</b><span class="small">Concepts I've read about · empty for now</span></div>
+<div class="drawer"><b>The record player</b><span class="small">Music I'm exploring · empty for now</span></div>
+<div class="drawer"><b>The globe</b><span class="small">Historical rabbit holes · empty for now</span></div>
+<div class="drawer"><b>The junk drawer</b><span class="small">Strange facts · empty for now</span></div>
+</div>`},
+
+{id:"experiments",tab:"experiments",title:"Experiments",icon:"spark",stage:"growing",body:`
+<h2>Experiments</h2>
+<span class="pill"><i class="dot" style="background:var(--grow)"></i>Open-ended</span>
+<p class="lede">Small, weird things with no professional justification. Some will never be finished, and that's the point.</p>
+<div class="grid">
+<div class="card"><b>Fake movie generator</b><span>A fictional film and its poster</span></div>
+<div class="card"><b>Digital collage</b><span>Drag, rotate, layer</span></div>
+<div class="card"><b>Soundtrack swap</b><span>Same scene, different music, different mood</span></div>
+<div class="card"><b>Tiny worlds</b><span>Interactive fictional places</span></div>
+<div class="card"><b>Aesthetic quiz</b><span>A personality quiz built on taste</span></div>
+<div class="card"><b>Weird navigation</b><span>Sites you explore instead of scroll</span></div>
+</div>
+<p class="small" style="margin-top:18px">Already exists: this site changes its greeting with the time of day. Look at the top bar.</p>`}
+];
+
+const ICONS={
+note:'<rect x="10" y="6" width="32" height="40" rx="2" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M16 16h20M16 23h20M16 30h14" stroke="#141414" stroke-width="2"/>',
+orbit:'<circle cx="26" cy="26" r="7" fill="#d9ff3d" stroke="#141414" stroke-width="2"/><ellipse cx="26" cy="26" rx="21" ry="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="46" cy="24" r="4" fill="#fff"/><circle cx="8" cy="30" r="3" fill="#fff"/>',
+reel:'<circle cx="26" cy="26" r="19" fill="#141414" stroke="#fff" stroke-width="2"/><circle cx="26" cy="26" r="4" fill="#fff"/><circle cx="26" cy="15" r="5" fill="#fff"/><circle cx="26" cy="37" r="5" fill="#fff"/><circle cx="15" cy="26" r="5" fill="#fff"/><circle cx="37" cy="26" r="5" fill="#fff"/>',
+hole:'<ellipse cx="26" cy="38" rx="20" ry="7" fill="#141414" stroke="#fff" stroke-width="2"/><path d="M20 34c0-10 2-18 2-24M32 34c0-10-2-18-2-24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#fff"/>',
+globe:'<circle cx="26" cy="26" r="19" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M7 26h38M26 7c-8 8-8 30 0 38M26 7c8 8 8 30 0 38" fill="none" stroke="#141414" stroke-width="2"/>',
+cabinet:'<rect x="9" y="6" width="34" height="40" rx="2" fill="#ff5fa2" stroke="#141414" stroke-width="2"/><path d="M9 19h34M9 32h34" stroke="#141414" stroke-width="2"/><circle cx="26" cy="13" r="2" fill="#141414"/><circle cx="26" cy="26" r="2" fill="#141414"/><circle cx="26" cy="39" r="2" fill="#141414"/>',
+spark:'<path d="M26 4l5 15 15 7-15 7-5 15-5-15-15-7 15-7z" fill="#d9ff3d" stroke="#141414" stroke-width="2"/>'
+};
+
+/* Creative Orbits data: director → recurring actors and the films they share */
+const DIRS={
+scorsese:{name:"Martin Scorsese",take:"The clearest example of a director's company: two different eras, each anchored by one actor. De Niro carried the gritty New York films; DiCaprio carried the 2000s, Shutter Island included.",cast:[
+["Robert De Niro","Mean Streets, Taxi Driver, New York New York, Raging Bull, The King of Comedy, Goodfellas, Cape Fear, Casino, The Irishman, Killers of the Flower Moon"],
+["Leonardo DiCaprio","Gangs of New York, The Aviator, The Departed, Shutter Island, The Wolf of Wall Street, Killers of the Flower Moon"],
+["Harvey Keitel","Who's That Knocking at My Door, Mean Streets, Alice Doesn't Live Here Anymore, Taxi Driver, The Last Temptation of Christ, The Irishman"],
+["Joe Pesci","Raging Bull, Goodfellas, Casino, The Irishman"]]},
+tarantino:{name:"Quentin Tarantino",take:"Less one muse, more a repertory troupe. Tarantino moves a recurring ensemble between his worlds, often in very different roles.",cast:[
+["Samuel L. Jackson","Pulp Fiction, Jackie Brown, Kill Bill Vol. 2, Inglourious Basterds (narrator), Django Unchained, The Hateful Eight"],
+["Michael Madsen","Reservoir Dogs, Kill Bill Vol. 1, Kill Bill Vol. 2, The Hateful Eight, Once Upon a Time in Hollywood"],
+["Uma Thurman","Pulp Fiction, Kill Bill Vol. 1, Kill Bill Vol. 2"],
+["Tim Roth","Reservoir Dogs, Pulp Fiction, The Hateful Eight"]]},
+spielberg:{name:"Steven Spielberg",take:"His deepest partnership may be with composer John Williams. Among actors, Tom Hanks became his everyman for the later historical films.",cast:[
+["Tom Hanks","Saving Private Ryan, Catch Me If You Can, The Terminal, Bridge of Spies, The Post"],
+["Richard Dreyfuss","Jaws, Close Encounters of the Third Kind, Always"],
+["Mark Rylance","Bridge of Spies, The BFG, Ready Player One"]]},
+kubrick:{name:"Stanley Kubrick",take:"The interesting exception. A total visionary who almost never repeated a lead: his returning faces were mostly character actors in smaller roles.",cast:[
+["Joe Turkel","The Killing, Paths of Glory, The Shining"],
+["Philip Stone","A Clockwork Orange, Barry Lyndon, The Shining"],
+["Kirk Douglas","Paths of Glory, Spartacus"],
+["Sterling Hayden","The Killing, Dr. Strangelove"],
+["Peter Sellers","Lolita, Dr. Strangelove"]]}
+};
+let dir="scorsese";
+function drawOrbit(){
+  const d=document.getElementById("dirs");if(!d)return;
+  d.innerHTML=Object.entries(DIRS).map(([k,v])=>`<button role="tab" aria-selected="${k===dir}" class="${k===dir?"on":""}" data-dir="${k}">${v.name}</button>`).join("");
+  const D=DIRS[dir],max=10;
+  document.getElementById("orbit").innerHTML=`<div class="orb"><h4>${D.name}</h4><p>${D.take}</p>${D.cast.map(([a,f])=>{const n=f.split(", ").length;return `<div class="act"><b>${a}</b><div class="bar2"><i style="width:${n/max*100}%"></i><span>${n}</span></div><small>${f}</small></div>`}).join("")}</div>`;
+}
+
+const $=s=>document.querySelector(s);
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let open=["readme","creative-orbits","language-of-cinema","rabbit-hole","internet-archaeology","curiosity-cabinet","experiments"];
+let cur="readme";
+
+function stageDot(p){return p.stage?`<i class="dot" style="background:${STAGES[p.stage].c}"></i>`:""}
+
+function drawIcons(){
+  $("#icons").innerHTML=P.map(p=>`<button class="icon${p.id===cur?" on":""}" data-open="${p.id}"><svg viewBox="0 0 52 52" aria-hidden="true">${ICONS[p.icon]}</svg><span>${stageDot(p)} ${p.title}</span></button>`).join("");
+}
+function drawTabs(){
+  $("#tabs").innerHTML=open.map(id=>{const p=byId[id];return `<button class="tabbtn${id===cur?" on":""}" role="tab" aria-selected="${id===cur}" data-tab="${id}">${stageDot(p)}${p.tab}<span class="x" data-x="${id}" aria-label="Close ${p.tab}">×</span></button>`}).join("");
+  const p=byId[cur];
+  $("#page").innerHTML=p?p.body:`<h2>All tabs closed.</h2><p class="lede">Very unlike me. Click anything on the desk to reopen it.</p>`;
+  $("#url").textContent="unfinished.internet/"+(p?p.id:"");
+  $("#page").scrollTop=0;
+  drawOrbit();
+  drawIcons();
+}
+function show(id){
+  if(!byId[id])return;
+  $("#browser").classList.remove("hide");
+  if(!open.includes(id))open.push(id);
+  cur=id;drawTabs();
+  const t=document.querySelector(`[data-tab="${id}"]`);t&&t.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+}
+
+function drawGarden(){
+  $("#rows").innerHTML=Object.entries(STAGES).map(([k,s])=>{
+    const items=P.filter(p=>p.stage===k);
+    return `<div class="col"><h3><i class="dot" style="background:${s.c}"></i>${s.name}</h3><p>${s.desc}</p>${items.length?items.map(p=>`<button data-open="${p.id}" data-jump>${p.title}</button>`).join(""):`<em>Nothing here yet. Give it time.</em>`}</div>`}).join("");
+}
+
+document.addEventListener("click",e=>{
+  const x=e.target.closest("[data-x]");
+  if(x){e.stopPropagation();const id=x.dataset.x;const i=open.indexOf(id);open.splice(i,1);if(cur===id)cur=open[Math.max(0,i-1)]||null;drawTabs();return}
+  const dd=e.target.closest("[data-dir]");if(dd){dir=dd.dataset.dir;drawOrbit();return}
+  const t=e.target.closest("[data-tab]");if(t){show(t.dataset.tab);return}
+  const o=e.target.closest("[data-open]");if(o){show(o.dataset.open);if(o.hasAttribute("data-jump"))$("#browser").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const c=e.target.closest("[data-close]");if(c){document.getElementById(c.dataset.close).classList.add("hide")}
+});
+$("#tabs").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"||!cur)return;
+  const i=open.indexOf(cur),n=open[(i+(e.key==="ArrowRight"?1:-1)+open.length)%open.length];
+  show(n);document.querySelector(`[data-tab="${n}"]`).focus();
+});
+
+/* drag windows (desktop widths only) */
+let z=10;
+document.querySelectorAll("[data-drag]").forEach(bar=>{
+  const w=bar.parentElement;
+  w.addEventListener("pointerdown",()=>{w.style.zIndex=++z});
+  bar.addEventListener("pointerdown",e=>{
+    if(innerWidth<=760||e.target.closest("button"))return;
+    const r=w.getBoundingClientRect(),pr=w.offsetParent.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+    w.style.right="auto";w.style.bottom="auto";
+    bar.setPointerCapture(e.pointerId);
+    const mv=ev=>{w.style.left=(ev.clientX-pr.left-dx)+"px";w.style.top=Math.max(0,ev.clientY-pr.top-dy)+"px"};
+    const up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};
+    bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up);
+  });
+});
+
+/* sticky note saved per browser */
+const sc=$("#scratch");
+try{sc.value=localStorage.getItem("ui-scratch")||"Just watched Shutter Island. Brilliant.\n\nScorsese, Tarantino, Spielberg, Kubrick: who did they keep coming back to?"}catch(e){}
+sc.addEventListener("input",()=>{try{localStorage.setItem("ui-scratch",sc.value)}catch(e){}});
+
+/* time-of-day greeting */
+function tick(){
+  const d=new Date(),h=d.getHours();
+  $("#greet").textContent=h<5?"Zoe's studio · up too late again":h<12?"Zoe's studio · morning ideas":h<18?"Zoe's studio · afternoon rabbit holes":"Zoe's studio · evening experiments";
+  $("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}
+tick();setInterval(tick,30000);
+
+function route(){const h=location.hash.slice(1);if(byId[h])show(h);else drawTabs()}
+addEventListener("hashchange",route);
+drawGarden();route();
+}
+</script>
+</body>
+</html>
