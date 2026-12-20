@@ -17,6 +17,7 @@ A digital playground for curiosity, cultural rabbit holes, creative experiments,
 | The Rabbit Hole: questions I'm chasing | Sprout |
 | Internet Archaeology: a museum of internet subcultures | Seed |
 | The Curiosity Cabinet: things I've found and want to remember | Sprout |
+| Taste Map: my Letterboxd and Goodreads ratings, read like a dataset | Growing |
 | Experiments: small, weird things | Growing |
 
 ## How things grow

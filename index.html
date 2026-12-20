@@ -261,6 +261,7 @@ const P=[
 <div class="card"><b>How did great directors use the same actors to bring their visions to life?</b><span>Became → Creative Orbits</span></div>
 <div class="card"><b>Shutter Island: just watched it, brilliant. How does Scorsese build that much dread?</b><span>Open</span></div>
 <div class="card"><b>Why are certain decades endlessly romanticized?</b><span>Open</span></div>
+<div class="card"><b>Why does a woman coming apart get five stars from me, and a romance gets two?</b><span>Became → Taste Map</span></div>
 <div class="card"><b>Why do people become fans of shows they've never watched?</b><span>Open</span></div>
 <div class="card"><b>Why do internet trends feel embarrassing a few months later?</b><span>Open</span></div>
 </div>
@@ -294,6 +295,45 @@ const P=[
 <div class="drawer"><b>The junk drawer</b><span class="small">Strange facts · empty for now</span></div>
 </div>`},
 
+{id:"taste-map",tab:"taste_map.csv",title:"Taste Map",icon:"ticket",stage:"growing",body:`
+<h2>Taste Map</h2>
+<span class="pill"><i class="dot" style="background:var(--grow)"></i>Growing · first analysis done</span>
+<p class="lede">I exported my Letterboxd and Goodreads and read my own ratings like a dataset. Turns out my taste is way more specific than my lists make it look.</p>
+<div class="grid">
+<div class="card"><b>302</b><span>films logged on Letterboxd</span></div>
+<div class="card"><b>135</b><span>films rated, average 3.64 stars</span></div>
+<div class="card"><b>15</b><span>five-star films</span></div>
+<div class="card"><b>42 read · 95 to read</b><span>on Goodreads. The to-read pile is winning.</span></div>
+</div>
+<h3>How I rate films</h3>
+<p>Most things land at 3.5 or 4. Five stars is rare, and so is anything under 2.5.</p>
+<div class="act"><b>½ ★</b><div class="bar2"><i style="width:7.9%"></i><span>3</span></div></div><div class="act"><b>1 ★</b><div class="bar2"><i style="width:0.0%"></i><span>0</span></div></div><div class="act"><b>1½ ★</b><div class="bar2"><i style="width:0.0%"></i><span>0</span></div></div><div class="act"><b>2 ★</b><div class="bar2"><i style="width:10.5%"></i><span>4</span></div></div><div class="act"><b>2½ ★</b><div class="bar2"><i style="width:13.2%"></i><span>5</span></div></div><div class="act"><b>3 ★</b><div class="bar2"><i style="width:65.8%"></i><span>25</span></div></div><div class="act"><b>3½ ★</b><div class="bar2"><i style="width:92.1%"></i><span>35</span></div></div><div class="act"><b>4 ★</b><div class="bar2"><i style="width:100.0%"></i><span>38</span></div></div><div class="act"><b>4½ ★</b><div class="bar2"><i style="width:26.3%"></i><span>10</span></div></div><div class="act"><b>5 ★</b><div class="bar2"><i style="width:39.5%"></i><span>15</span></div></div>
+<h3>My five stars fall into three lanes</h3>
+<div class="grid">
+<div class="card"><b>Someone quietly coming apart, usually with a twist</b><span>Black Swan, Gone Girl, I, Tonya, The Virgin Suicides, Hereditary, Midsommar, The Shining, Annihilation, The Sixth Sense, Get Out</span></div>
+<div class="card"><b>Unhinged, and proud of it</b><span>Ma, Cyberbully, Bodies Bodies Bodies</span></div>
+<div class="card"><b>Forever</b><span>Coraline, Anastasia</span></div>
+</div>
+<h3>Where I'm a tough critic</h3>
+<ul>
+<li><b>Romance, almost always.</b> To All the Boys, After, How to Lose a Guy in 10 Days and It Ends with Us all sit at 2.5 or under.</li>
+<li><b>The loudest shock movies land in the middle.</b> Saltburn, The Substance and Pearl all got 3.5. I like the unraveling grounded and believable, not maximal.</li>
+<li><b>Slow prestige coming-of-age gets a polite 3.</b> Lady Bird, The Florida Project, Juno.</li>
+</ul>
+<h3>Books say the same thing</h3>
+<p>My top books are The Hunger Games and Catching Fire (4.75 each), then Fight Club, The Song of Achilles, Lord of the Flies and The Hate U Give. In my reviews I keep asking for the same two things: an unreliable narrator, and a twist I can't see coming. Slow books lose points, even when I respect them.</p>
+<h3>The tension I found</h3>
+<p>My to-read shelf is full of literary "unhinged women" novels. My highest ratings go to books that move fast. So the next reads are the ones that do both.</p>
+<ul class="chips"><li>Bunny</li><li>The Eyes Are the Best Part</li><li>Mockingjay</li><li>Sharp Objects</li><li>The Virgin Suicides</li></ul>
+<h3>Where this goes next</h3>
+<ul>
+<li>The full queue (films, books, shows and games) lives on the screen in the Curiosity Cinema in <a href="https://zoebaumrind.github.io/somewhere-in-2027/">Somewhere in 2027</a>.</li>
+<li>Add my games, which have no export, by hand.</li>
+<li>Chart genres and decades once I pull in film metadata.</li>
+<li>Re-run it at the end of 2027 and see what changed.</li>
+</ul>
+<p class="small">Data: my own Letterboxd and Goodreads exports, December 2026.</p>`},
+
 {id:"experiments",tab:"experiments",title:"Experiments",icon:"spark",stage:"growing",body:`
 <h2>Experiments</h2>
 <span class="pill"><i class="dot" style="background:var(--grow)"></i>Open-ended</span>
@@ -316,6 +356,7 @@ reel:'<circle cx="26" cy="26" r="19" fill="#141414" stroke="#fff" stroke-width="
 hole:'<ellipse cx="26" cy="38" rx="20" ry="7" fill="#141414" stroke="#fff" stroke-width="2"/><path d="M20 34c0-10 2-18 2-24M32 34c0-10-2-18-2-24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#fff"/>',
 globe:'<circle cx="26" cy="26" r="19" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M7 26h38M26 7c-8 8-8 30 0 38M26 7c8 8 8 30 0 38" fill="none" stroke="#141414" stroke-width="2"/>',
 cabinet:'<rect x="9" y="6" width="34" height="40" rx="2" fill="#ff5fa2" stroke="#141414" stroke-width="2"/><path d="M9 19h34M9 32h34" stroke="#141414" stroke-width="2"/><circle cx="26" cy="13" r="2" fill="#141414"/><circle cx="26" cy="26" r="2" fill="#141414"/><circle cx="26" cy="39" r="2" fill="#141414"/>',
+ticket:'<path d="M6 14h40v7a5 5 0 0 0 0 10v7H6v-7a5 5 0 0 0 0-10z" fill="#d9ff3d" stroke="#141414" stroke-width="2"/><path d="M33 15v22" stroke="#141414" stroke-width="2" stroke-dasharray="3 3"/><path d="M13 22h14M13 28h10" stroke="#141414" stroke-width="2"/>',
 spark:'<path d="M26 4l5 15 15 7-15 7-5 15-5-15-15-7 15-7z" fill="#d9ff3d" stroke="#141414" stroke-width="2"/>'
 };
 
@@ -352,7 +393,7 @@ function drawOrbit(){
 
 const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-let open=["readme","creative-orbits","language-of-cinema","rabbit-hole","internet-archaeology","curiosity-cabinet","experiments"];
+let open=["readme","creative-orbits","language-of-cinema","rabbit-hole","internet-archaeology","curiosity-cabinet","taste-map","experiments"];
 let cur="readme";
 
 function stageDot(p){return p.stage?`<i class="dot" style="background:${STAGES[p.stage].c}"></i>`:""}
