@@ -4,7 +4,9 @@ An ongoing collection of things I haven't figured out yet.
 
 A digital playground for curiosity, cultural rabbit holes, creative experiments, and ideas that aren't quite finished yet. The site is a creative-studio desktop: every project opens as a browser tab and carries a garden stage. When a project grows big enough, it graduates into its own repo.
 
-**Live site:** https://zoebaumrind.github.io/unfinished-internet/
+**[▶ Visit the live site](https://zoebaumrind.github.io/unfinished-internet/)**
+
+![The Unfinished Internet: a cobalt-blue desktop with file icons, a browser window full of project tabs and a lime sticky note](preview.jpg)
 
 ## What's inside
 
